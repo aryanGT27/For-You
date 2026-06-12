@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Anisha ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+text-align:center;
+}
+
+.container{
+padding:20px;
+}
+
+h1{
+color:#ff3b7f;
+font-size:2.3rem;
+margin-bottom:15px;
+}
+
+p{
+font-size:1.1rem;
+color:#555;
+margin-bottom:25px;
+}
+
+button{
+padding:15px 30px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+font-size:1rem;
+margin:10px;
+transition:.3s;
+}
+
+#yesBtn{
+background:#ff4d88;
+color:white;
+}
+
+#noBtn{
+background:white;
+color:#ff4d88;
+border:2px solid #ff4d88;
+position:relative;
+}
+
+.heart{
+position:absolute;
+color:#ff5c9a;
+animation:float 8s linear infinite;
+font-size:20px;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-100px);
+opacity:0;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1 id="title">Hi Anisha ❤️</h1>
+
+<p id="message">
+There's something Aryan wants to ask you... 💌
+</p>
+
+<div id="buttons">
+<button onclick="startProposal()">Continue ❤️</button>
+</div>
+
+</div>
+
+<script>
+
+for(let i=0;i<25;i++){
+let heart=document.createElement("div");
+heart.innerHTML="❤️";
+heart.className="heart";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+heart.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(heart);
+}
+
+let noCount=0;
+
+const messages=[
+"Think again? 🥺",
+"Are you really sure? 😭",
+"Please? ❤️",
+"Don't break my heart 😢",
+"Last chance, princess? 🌹"
+];
+
+function startProposal(){
+document.getElementById("title").innerHTML=
+"Anisha, will you be my girlfriend? ❤️";
+
+document.getElementById("message").innerHTML=
+"I promise lots of smiles, laughter and beautiful memories together ✨";
+
+document.getElementById("buttons").innerHTML=`
+<button id="yesBtn" onclick="accepted()">Yes ❤️</button>
+<button id="noBtn" onclick="noClicked()">No 😢</button>
+`;
+}
+
+function noClicked(){
+
+if(noCount<5){
+document.getElementById("message").innerHTML=messages[noCount];
+noCount++;
+
+let yes=document.getElementById("yesBtn");
+yes.style.transform=`scale(${1+noCount*0.2})`;
+
+return;
+}
+
+let noBtn=document.getElementById("noBtn");
+
+noBtn.style.position="absolute";
+
+let x=Math.random()*(window.innerWidth-120);
+let y=Math.random()*(window.innerHeight-60);
+
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+}
+
+function accepted(){
+
+document.body.innerHTML=`
+<div style="
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+flex-direction:column;
+text-align:center;
+padding:20px;
+background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+">
+
+<h1 style="font-size:3rem;color:#ff3b7f;">
+💖 YAYYYY!! 💖
+</h1>
+
+<p style="
+font-size:1.3rem;
+color:#555;
+max-width:600px;
+line-height:1.8;
+margin-top:20px;
+">
+
+You just made Aryan the happiest person alive ❤️<br><br>
+
+From this moment on, let's create beautiful memories together 🌹✨<br><br>
+
+Forever Yours,<br>
+<b>Aryan ❤️</b>
+
+</p>
+
+</div>
+`;
+}
+
+</script>
+
+</body>
+</html>
